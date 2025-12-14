@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 AI Carbon Tracker | Measure Your AI's Environmental Impact</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="floating-smoke smoke-1"></div>
+        <div class="floating-smoke smoke-2"></div>
+        <div class="floating-smoke smoke-3"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle particle-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo-icon animate__animated animate__pulse animate__infinite">
+                    <i class="fas fa-earth-americas"></i>
+                </div>
+                <div class="logo-text">
+                    <h1 class="logo">AI <span class="logo-red">Carbon</span> Tracker</h1>
+                    <p class="tagline">Measure the hidden environmental cost of your AI interactions</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <i class="fas fa-leaf"></i>
+                    <span>Carbon Aware</span>
+                </div>
+                <div class="stat-badge">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Impact</span>
+                </div>
+                <div class="stat-badge">
+                    <i class="fas fa-globe"></i>
+                    <span>Global Reach</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container main-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2 class="hero-title animate__animated animate__fadeInDown">
+                    <i class="fas fa-exclamation-triangle"></i> The Invisible Footprint of AI
+                </h2>
+                <p class="hero-description">
+                    Every AI query consumes energy, produces CO₂, and contributes to climate change. 
+                    Calculate your AI carbon footprint and learn how to reduce it.
+                </p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="stat-number">0.00002</div>
+                        <div class="stat-label">kg CO₂ per token (GPT-3.5)</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-number">2.3</div>
+                        <div class="stat-label">Car miles per kg CO₂</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-number">21</div>
+                        <div class="stat-label">kg CO₂ absorbed per tree/year</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section class="input-section glass-card animate__animated animate__fadeInUp">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Calculate Your AI Carbon Footprint</h2>
+                    <p class="section-subtitle">Enter your AI session data to see the environmental impact</p>
+                </div>
+            </div>
+            
+            <div class="input-grid">
+                <!-- AI Model Selection -->
+                <div class="input-group">
+                    <label for="ai-model" class="input-label">
+                        <i class="fas fa-robot"></i> AI Model Used
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="ai-model" class="styled-select">
+                            <option value="gpt-3.5-turbo">ChatGPT 3.5 Turbo (Most Efficient)</option>
+                            <option value="gpt-4">GPT-4 (High Power)</option>
+                            <option value="claude-2">Claude 2</option>
+                            <option value="llama-2">Llama 2</option>
+                            <option value="bard">Google Bard</option>
+                            <option value="gemini">Google Gemini</option>
+                            <option value="copilot">GitHub Copilot</option>
+                        </select>
+                        <div class="select-arrow">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="input-hint">
+                        <i class="fas fa-info-circle"></i> Larger models produce more emissions
+                    </div>
+                </div>
+
+                <!-- Prompts Input -->
+                <div class="input-group full-width">
+                    <label for="prompts" class="input-label">
+                        <i class="fas fa-comment-alt"></i> Your AI Prompts (One per line)
+                    </label>
+                    <textarea id="prompts" rows="6" placeholder="Paste your AI prompts here, one per line...
+
+Example prompts:
+Explain quantum computing to a beginner
+Write Python code to sort a list
+What are renewable energy sources?
+Create a business plan for eco-friendly startup...
+
+Or use the shareable link option below..."></textarea>
+                    <div class="input-info">
+                        <div class="info-item">
+                            <i class="fas fa-list-ol"></i>
+                            <span id="prompt-count">0</span> prompts
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-keyboard"></i>
+                            <span id="char-count">0</span> characters
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-cube"></i>
+                            <span id="token-estimate">0</span> estimated tokens
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shareable Link Input -->
+                <div class="input-group full-width">
+                    <label for="shareable-link" class="input-label">
+                        <i class="fas fa-link"></i> Or Paste Shareable Link
+                    </label>
+                    <div class="link-input-wrapper">
+                        <input type="text" id="shareable-link" placeholder="https://chat.openai.com/share/abc-123-def-456...">
+                        <button id="fetch-link-btn" class="btn-link">
+                            <i class="fas fa-cloud-download-alt"></i> Extract Prompts
+                        </button>
+                    </div>
+                    <div class="input-hint">
+                        <i class="fas fa-lightbulb"></i> Supports ChatGPT, Claude, Bard shareable links
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button id="calculate-btn" class="btn-primary btn-lg">
+                    <i class="fas fa-bolt"></i> Calculate Carbon Footprint
+                </button>
+                <button id="sample-btn" class="btn-secondary">
+                    <i class="fas fa-flask"></i> Load Sample Data
+                </button>
+                <button id="clear-btn" class="btn-outline">
+                    <i class="fas fa-eraser"></i> Clear All
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Dashboard -->
+        <section id="stats-section" class="stats-section hidden animate__animated animate__fadeIn">
+            <div class="stats-header">
+                <h2><i class="fas fa-chart-line"></i> Emissions Dashboard</h2>
+                <div class="stats-actions">
+                    <button id="download-pdf" class="btn-primary">
+                        <i class="fas fa-file-pdf"></i> Download Full Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="key-metrics">
+                <div class="metric-card primary">
+                    <div class="metric-icon">
+                        <i class="fas fa-smog"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total CO₂ Emissions</h3>
+                        <div class="metric-value" id="co2-value">0.0000000000</div>
+                        <div class="metric-unit">kilograms</div>
+                        <div class="metric-comparison">
+                            <i class="fas fa-car"></i>
+                            <span>Equivalent to <span id="car-equivalent">0.0000</span> car miles</span>
+                        </div>
+                    </div>
+                    <div class="metric-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="co2-progress"></div>
+                        </div>
+                        <div class="progress-label">Environmental Impact Level</div>
+                    </div>
+                </div>
+
+                <div class="metric-card warning">
+                    <div class="metric-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Other Greenhouse Gases</h3>
+                        <div class="gas-breakdown">
+                            <div class="gas-item">
+                                <span class="gas-name">Methane (CH₄)</span>
+                                <span class="gas-value" id="ch4-value">0.0000000000</span>
+                            </div>
+                            <div class="gas-item">
+                                <span class="gas-name">Nitrous Oxide (N₂O)</span>
+                                <span class="gas-value" id="n2o-value">0.0000000000</span>
+                            </div>
+                            <div class="gas-item">
+                                <span class="gas-name">Sulfur Hexafluoride (SF₆)</span>
+                                <span class="gas-value" id="sf6-value">0.000000000000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card success">
+                    <div class="metric-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Carbon Offset</h3>
+                        <div class="metric-value" id="trees-value">0.0000</div>
+                        <div class="metric-unit">trees needed</div>
+                        <div class="offset-info">
+                            <p>To offset these emissions, plant <span id="trees-count">0.0000</span> trees</p>
+                        </div>
+                        <div class="energy-consumption">
+                            <i class="fas fa-bolt"></i>
+                            <span>Energy: <span id="energy-consumption">0.0000</span> watt-hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session Info -->
+            <div class="session-info">
+                <div class="info-card">
+                    <h4><i class="fas fa-info-circle"></i> Session Information</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">AI Model:</span>
+                            <span class="info-value" id="ai-model-display">Not specified</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Total Prompts:</span>
+                            <span class="info-value" id="total-prompts-display">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Total Tokens:</span>
+                            <span class="info-value" id="total-tokens-display">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Source:</span>
+                            <span class="info-value" id="source-display">Manual input</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Results -->
+        <section id="results-section" class="results-section hidden animate__animated animate__fadeIn">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-table"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Detailed Emissions Breakdown</h2>
+                    <p class="section-subtitle">Prompt-by-prompt analysis of your AI session</p>
+                </div>
+            </div>
+
+            <div class="results-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-prompts" placeholder="Search prompts...">
+                </div>
+                <div class="sort-controls">
+                    <span class="sort-label">Sort by:</span>
+                    <select id="sort-results" class="styled-select small">
+                        <option value="co2-high">Highest CO₂</option>
+                        <option value="co2-low">Lowest CO₂</option>
+                        <option value="tokens">Token Count</option>
+                        <option value="default">Default Order</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Prompt Preview</th>
+                            <th>Tokens</th>
+                            <th>CO₂ (kg)</th>
+                            <th>CH₄-eq</th>
+                            <th>N₂O-eq</th>
+                            <th>SF₆-eq</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-table-body">
+                        <!-- Data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <div class="pagination">
+                    <button class="page-btn" id="prev-page" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="page-info" id="page-info">Page 1 of 1</span>
+                    <button class="page-btn" id="next-page" disabled>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="table-summary">
+                    <span id="table-summary">Showing 0 prompts</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section id="visualization-section" class="visualization-section hidden animate__animated animate__fadeIn">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Visual Analytics</h2>
+                    <p class="section-subtitle">Interactive visualization of your emissions data</p>
+                </div>
+            </div>
+
+            <div class="viz-container">
+                <div class="viz-card">
+                    <h3><i class="fas fa-chart-doughnut"></i> Gas Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="gas-chart"></canvas>
+                    </div>
+                </div>
+                <div class="viz-card">
+                    <h3><i class="fas fa-chart-bar"></i> Emission Sources</h3>
+                    <div class="chart-container">
+                        <canvas id="bar-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Environmental Insights -->
+            <div class="insights-section">
+                <h3><i class="fas fa-lightbulb"></i> Environmental Insights</h3>
+                <div class="insights-grid" id="insights-container">
+                    <!-- Insights will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Awareness Section -->
+        <section class="awareness-section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Make a Difference</h2>
+                    <p class="section-subtitle">Simple actions to reduce your AI carbon footprint</p>
+                </div>
+            </div>
+
+            <div class="tips-carousel">
+                <div class="tip-card">
+                    <div class="tip-icon eco">
+                        <i class="fas fa-comment-alt"></i>
+                    </div>
+                    <h3>Be Concise</h3>
+                    <p>Shorter prompts use 40% fewer tokens. Be clear and specific in your requests.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon eco">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Reuse Results</h3>
+                    <p>Save AI responses and reference them instead of regenerating similar content.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon eco">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Choose Efficient Models</h3>
+                    <p>Use smaller models like GPT-3.5 for routine tasks. Reserve larger models for complex work.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon eco">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Batch Your Queries</h3>
+                    <p>Combine multiple questions into single sessions to reduce computational overhead.</p>
+                </div>
+            </div>
+
+            <div class="impact-message">
+                <div class="impact-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="impact-content">
+                    <h3>Every Token Counts</h3>
+                    <p>If 1 million users reduce their AI usage by just 10%, we could save enough energy to power 5,000 homes for a year. Your conscious choices matter.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-earth-americas"></i> AI Carbon Tracker</h3>
+                    <p class="footer-description">Raising awareness about the environmental impact of artificial intelligence. Together, we can build sustainable AI.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <a href="#">Research Papers</a>
+                    <a href="#">API Documentation</a>
+                    <a href="#">Methodology</a>
+                    <a href="#">Carbon Offset Partners</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Tools</h4>
+                    <a href="#">Browser Extension</a>
+                    <a href="#">Team Dashboard</a>
+                    <a href="#">Historical Data</a>
+                    <a href="#">API Access</a>
+                </div>
+                <div class="footer-links">
+                    <h4>About</h4>
+                    <a href="#">Our Mission</a>
+                    <a href="#">Team</a>
+                    <a href="#">Partnerships</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 AI Carbon Tracker. All calculations are estimates for awareness purposes.</p>
+                <p class="disclaimer">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Disclaimer: Actual emissions may vary based on data center efficiency, energy source, and model optimization.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

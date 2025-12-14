@@ -1,0 +1,13 @@
+{
+  "name": "ai-carbon-footprint-calculator",
+  "version": "1.0.0",
+  "description": "Calculate carbon emissions from AI prompts",
+  "scripts": {
+    "install-all": "cd backend && npm install && cd ../frontend && npm install",
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev"
+  },
+  "keywords": ["carbon", "ai", "environment", "sustainability"],
+  "author": "Your Name",
+  "license": "MIT"
+}

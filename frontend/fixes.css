@@ -1,0 +1,56 @@
+/* Force dropdown styling fix */
+.styled-select,
+#ai-model,
+select {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.styled-select option,
+#ai-model option,
+select option {
+    color: #ffffff !important;
+    background-color: #1a1a2e !important;
+    padding: 12px !important;
+}
+
+.styled-select option:hover,
+#ai-model option:hover,
+select option:hover,
+.styled-select option:focus,
+#ai-model option:focus,
+select option:focus {
+    background-color: #d32f2f !important;
+    color: #ffffff !important;
+}
+
+/* Make the dropdown arrow white */
+.styled-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23ffffff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") !important;
+}
+
+/* On focus, keep text visible */
+.styled-select:focus,
+#ai-model:focus,
+select:focus {
+    color: #ffffff !important;
+}
+
+/* Selected option styling */
+option:checked {
+    background-color: #d32f2f !important;
+    color: #ffffff !important;
+}
+
+/* For Firefox */
+@-moz-document url-prefix() {
+    select,
+    select option {
+        color: #ffffff !important;
+        background-color: #1a1a2e !important;
+    }
+    
+    select:focus option:checked {
+        background-color: #d32f2f !important;
+    }
+}
